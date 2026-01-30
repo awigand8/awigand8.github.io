@@ -1,0 +1,513 @@
+---
+layout: none
+permalink: /
+---
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aidan Wigand - Software Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #2D3142;
+            --light: #F8F9FA;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        .code-font {
+            font-family: 'Space Mono', monospace;
+        }
+        
+        /* Animated background blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+        
+        .blob-2 {
+            width: 350px;
+            height: 350px;
+            background: var(--secondary);
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 5s;
+        }
+        
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            top: 50%;
+            right: 10%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 40px) scale(0.9); }
+            75% { transform: translate(40px, 30px) scale(1.05); }
+        }
+        
+        /* Content wrapper */
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header animations */
+        .hero-title {
+            animation: slideInDown 0.8s ease-out;
+        }
+        
+        .hero-subtitle {
+            animation: slideInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Card hover effects */
+        .project-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            border: 3px solid var(--dark);
+            box-shadow: 8px 8px 0 var(--dark);
+        }
+        
+        .project-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0 var(--dark);
+        }
+        
+        /* Button styles */
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: 3px solid var(--dark);
+            box-shadow: 4px 4px 0 var(--dark);
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--dark);
+        }
+        
+        .btn-primary:active {
+            transform: translate(0, 0);
+            box-shadow: 2px 2px 0 var(--dark);
+        }
+        
+        /* Section decorations */
+        .section-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.5rem 1.5rem;
+            border: 3px solid var(--dark);
+            transform: rotate(-2deg);
+            font-weight: 800;
+            box-shadow: 4px 4px 0 var(--dark);
+        }
+        
+        /* Skill tags */
+        .skill-tag {
+            background: var(--secondary);
+            color: white;
+            border: 2px solid var(--dark);
+            transition: transform 0.2s;
+        }
+        
+        .skill-tag:hover {
+            transform: scale(1.1) rotate(3deg);
+        }
+        
+        /* Contact form */
+        input, textarea {
+            border: 3px solid var(--dark);
+            transition: all 0.2s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 6px 6px 0 var(--secondary);
+            transform: translate(-2px, -2px);
+        }
+        
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border: 2px solid var(--dark);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+        
+        /* Timeline dots */
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--primary);
+            border: 3px solid var(--dark);
+            border-radius: 50%;
+            position: absolute;
+            left: -8px;
+        }
+        
+        /* Wavy underline */
+        .wavy-underline {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .wavy-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--primary) 0px,
+                var(--primary) 8px,
+                transparent 8px,
+                transparent 16px
+            );
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    
+    <div class="content">
+        <!-- Navigation -->
+        <nav class="sticky top-0 bg-white/80 backdrop-blur-md border-b-4 border-black z-50">
+            <div class="max-w-6xl mx-auto px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="code-font text-2xl font-bold">
+                        <span style="color: var(--primary);">&lt;</span>
+                         <a href="#home" class="hover:text-[#FF6B6B] transition-colors">Aidan Wigand</a>
+                        <span style="color: var(--primary);">/&gt;</span>
+                    </div>
+                    <div class="hidden md:flex gap-8 font-semibold">
+                        <a href="#about" class="hover:text-[#FF6B6B] transition-colors">About</a>
+                        <a href="#projects" class="hover:text-[#4ECDC4] transition-colors">Projects</a>
+                        <a href="#resume" class="hover:text-[#FFE66D] transition-colors">Resume</a>
+                        <a href="#contact" class="hover:text-[#FF6B6B] transition-colors">Contact</a>
+                    </div>
+                    <button class="md:hidden text-2xl">☰</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center px-6 py-20">
+            <div class="max-w-4xl text-center">
+                <div class="hero-title mb-6">
+                    <h1 class="text-6xl md:text-8xl font-bold mb-4" style="line-height: 1.1;">
+                        Hi, I'm <span class="wavy-underline" style="color: var(--primary);">Aidan</span>
+                    </h1>
+                </div>
+                <div class="hero-subtitle">
+                    <p class="text-2xl md:text-3xl mb-8 font-light">
+                        I build <span class="code-font font-bold" style="color: var(--secondary);">delightful digital experiences</span> that people actually want to use
+                    </p>
+                    <div class="flex gap-4 justify-center flex-wrap">
+                        <a href="#contact" class="btn-primary px-8 py-4 rounded-lg text-lg">
+                            Let's Chat! 💬
+                        </a>
+                        <a href="#projects" class="px-8 py-4 rounded-lg text-lg border-3 border-black font-semibold bg-white hover:bg-gray-50 transition-colors" style="border: 3px solid var(--dark); box-shadow: 4px 4px 0 var(--dark);">
+                            View My Work
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="reveal mb-12 text-center">
+                    <span class="section-badge text-2xl mb-8 inline-block">About Me</span>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+                    <div>
+                        <div class="bg-white p-8 border-4 border-black" style="box-shadow: 12px 12px 0 var(--primary);">
+                          <img src="./assets/images/profile.jpg" alt="Aidan Wigand" class="w-full h-80 object-cover rounded-lg mb-6">
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <h2 class="text-4xl font-bold mb-4">Creative Developer & Problem Solver</h2>
+                        <p class="text-lg leading-relaxed">
+                            I'm a full-stack developer with a passion for creating usable, reliable and informative web applications. My journey with technology 
+                            has started ever since I was a kid. I was infatuated with how to problem solve and get things working. Thus, kickstarting my carrer for coding and love of computers!
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            When I'm not coding, you'll find me exploring new technologies, watching/playing sports, or enjoying a variety of video games.
+                        </p>
+                        
+                        <div class="pt-6">
+                            <h3 class="text-xl font-bold mb-4 code-font">Skills & Technologies</h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="skill-tag px-4 py-2 rounded-full font-semibold">JavaScript</span>
+                                <span class="skill-tag px-4 py-2 rounded-full font-semibold">Java</span>
+                                <span class="skill-tag px-4 py-2 rounded-full font-semibold">React</span>
+                                <span class="skill-tag px-4 py-2 rounded-full font-semibold">SQL</span>
+                                <span class="skill-tag px-4 py-2 rounded-full font-semibold">HTML</span>
+                                <span class="skill-tag px-4 py-2 rounded-full font-semibold">CSS</span>
+                                <span class="skill-tag px-4 py-2 rounded-full font-semibold">Git & GitHub</span>
+                                <span class="skill-tag px-4 py-2 rounded-full font-semibold">Figma</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 px-6" style="background: white;">
+            <div class="max-w-6xl mx-auto">
+                <div class="reveal mb-12 text-center">
+                    <span class="section-badge text-2xl mb-8 inline-block">Featured Projects</span>
+                </div>
+                
+                <div class="grid md:grid-cols-1 gap-8 max-w-4xl mx-auto">
+                    <!-- Project 1 -->
+                    <div class="project-card reveal p-6 rounded-lg">
+                        <img src="./assets/images/project.png" alt="Meet Me in STL" class="w-full h-48 object-cover rounded-lg mb-4 border-4 border-black">
+                        <h3 class="text-2xl font-bold mb-2">Meet Me in STL - Travel Itinerary Guide</h3>
+                        <p class="text-gray-600 mb-4">A travel itinerary web application that allows users to explore destinations, view dynamically generated pages, and manage a personalized travel bucket list.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="code-font text-sm px-3 py-1 bg-gray-100 rounded">JavaScript</span>
+                            <span class="code-font text-sm px-3 py-1 bg-gray-100 rounded">React</span>
+                            <span class="code-font text-sm px-3 py-1 bg-gray-100 rounded">HTML/CSS</span>
+                            <span class="code-font text-sm px-3 py-1 bg-gray-100 rounded">Figma</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://awigand8.github.io/unit-1-final-project-aidan-w/" class="text-[#FF6B6B] font-semibold hover:underline">View Project →</a>
+                            <a href="https://github.com/awigand8/unit-1-final-project-aidan-w" class="text-[#4ECDC4] font-semibold hover:underline">GitHub →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Section -->
+        <section id="resume" class="py-20 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="reveal mb-12 text-center">
+                    <span class="section-badge text-2xl mb-8 inline-block">Experience</span>
+                </div>
+                
+                <div class="space-y-8 reveal">
+                    <!-- Experience 1 -->
+                    <div class="bg-white p-8 border-4 border-black rounded-lg relative pl-12" style="box-shadow: 8px 8px 0 var(--secondary);">
+                        <div class="timeline-dot"></div>
+                        <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
+                            <div>
+                                <h3 class="text-2xl font-bold">Software Development</h3>
+                                <p class="text-lg" style="color: var(--secondary);">LaunchCode</p>
+                            </div>
+                            <span class="code-font font-semibold px-4 py-2 bg-[#FFE66D] border-2 border-black rounded">August 2025 - Present</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-700">
+                            <li>• Learned and applied Full-Stack development languages, frameworks, and tools.</li>
+                            <li>• Built and designed front-end web applications, using React | JavaScript | CSS.</li>
+                            <li>• Collaborated with peers and mentors to build and discuss development.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Experience 2 -->
+                    <div class="bg-white p-8 border-4 border-black rounded-lg relative pl-12" style="box-shadow: 8px 8px 0 var(--primary);">
+                        <div class="timeline-dot"></div>
+                        <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
+                            <div>
+                                <h3 class="text-2xl font-bold">Team Lead Manager</h3>
+                                <p class="text-lg" style="color: var(--secondary);">Club Car Wash</p>
+                            </div>
+                            <span class="code-font font-semibold px-4 py-2 bg-[#FFE66D] border-2 border-black rounded">Febuary 2025 - Present</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-700">
+                            <li>• Manage and coordinate daily operations for a team of 4-6 employees.</li>
+                            <li>• Analyzed data on labor metrics, sales, and capture rates, to improve store workflow and success.</li>
+                            <li>• Resolve customer concerns and operational issues in real time, maintaining a high standard of service.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12 reveal">
+                    <a href="./assets/resume.pdf" class="btn-primary px-8 py-4 rounded-lg text-lg inline-block">
+                        Download Full Resume 📄
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-6" style="background: white;">
+            <div class="max-w-3xl mx-auto">
+                <div class="reveal mb-12 text-center">
+                    <span class="section-badge text-2xl mb-8 inline-block">Get In Touch</span>
+                </div>
+                
+                <div class="reveal">
+                    <p class="text-center text-xl mb-12">
+                        Have a project in mind? Let's build something amazing together! 🚀
+                    </p>
+                    
+                    <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                        <!-- Email Card -->
+                        <a href="mailto:aidanconnorw@gmail.com" class="project-card p-8 rounded-lg text-center hover:no-underline group">
+                            <div class="text-6xl mb-4">📧</div>
+                            <h3 class="text-xl font-bold mb-2">Email</h3>
+                            <p class="text-gray-600 group-hover:text-[#FF6B6B] transition-colors">aidanconnorw@gmail.com</p>
+                        </a>
+                        
+                        <!-- LinkedIn Card -->
+                        <a href="https://linkedin.com/in/aidan-wigand-9633333a5" target="_blank" rel="noopener noreferrer" class="project-card p-8 rounded-lg text-center hover:no-underline group">
+                            <div class="text-6xl mb-4">💼</div>
+                            <h3 class="text-xl font-bold mb-2">LinkedIn</h3>
+                            <p class="text-gray-600 group-hover:text-[#4ECDC4] transition-colors">Connect with me</p>
+                        </a>
+                        
+                        <!-- GitHub Card -->
+                        <a href="https://github.com/awigand8" target="_blank" rel="noopener noreferrer" class="project-card p-8 rounded-lg text-center hover:no-underline group">
+                            <div class="text-6xl mb-4">🐙</div>
+                            <h3 class="text-xl font-bold mb-2">GitHub</h3>
+                            <p class="text-gray-600 group-hover:text-[#FFE66D] transition-colors">Check out my code</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="py-8 px-6 border-t-4 border-black">
+            <div class="max-w-6xl mx-auto text-center">
+                <p class="code-font text-lg">
+                    Made by Aidan Wigand
+                </p>
+                <p class="text-gray-600 mt-2">© 2026 All rights reserved</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 100;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+    </script>
+</body>
+</html>
